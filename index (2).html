@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>햐리 홈페이지</title>
+<meta name="claude:search" content="캐릭터챗 제작자 햐리(HYARY)의 개인 홈페이지 시안. 날짜에 맞춰 봄 여름 가을 겨울 그림으로 바뀌는 대문에서 캐릭터, 소통, 내 공간 세 곳으로 들어간다. 캐릭터 소개에는 테마곡 유튜브 영상 자리가 있고, 내 공간에서는 파일 주소를 복사한다. 흰 바탕에 연분홍과 체리색만 쓴 단순한 포트폴리오 사이트.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+/* 흰 바탕, 연분홍, 체리색 하나 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#240a14);--ink:light-dark(#2c0a15,#ffeef0);--sky:light-dark(#ffe3e0,#8a4656);--cherry:light-dark(#b0102f,#ff6d80);--soft:light-dark(#ffe9e6,#3a1121);--line:light-dark(#e9bdbb,#6b2a3e);--on:light-dark(#fff,#2c0a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.4vw,32px)}p{margin:0}a{color:inherit}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:960px;margin:auto}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
+#people,#one,#talk{max-width:880px;margin:auto;padding:clamp(40px,8vw,88px) max(5vw,16px) 40px}
+footer{margin-top:56px;text-align:center;font-size:14px}
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<div id="gate">
+<style>
+#gate{--a:#ffdfe6;--b:#a62549;--c:#4b0f22;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(32px,7vh,64px);padding:48px 16px 24px;background:var(--a);color:var(--c);position:relative;overflow:hidden}
+#gate[data-s=summer]{--a:#bfe6ea;--b:#0d5560;--c:#07343b}#gate[data-s=autumn]{--a:#ffd9a0;--b:#7d3c07;--c:#4a2303}#gate[data-s=winter]{--a:#cfd9ee;--b:#26345c;--c:#18213d}
+#gate h1{font-size:clamp(76px,18vw,160px);line-height:.95;color:var(--b);margin-top:auto}
+#doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,4vw,48px);width:min(100%,600px);position:relative}
+#doors a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px}
+#doors svg{width:min(92%,130px);transition:transform .2s}#doors a:hover svg{transform:translateY(-6px) rotate(-5deg)}
+#gate footer{margin-top:auto;position:relative}
+.fl{position:absolute;top:-20px;background:var(--p,#fff);pointer-events:none;animation:fall linear infinite}
+[data-s=spring] .fl{--p:#f9b3c5;border-radius:80% 0 80% 0}[data-s=summer] .fl{--p:#e6f7f8;border-radius:50%;animation-direction:reverse}[data-s=autumn] .fl{--p:#f0ae3c;border-radius:80% 0 80% 0}[data-s=winter] .fl{border-radius:50%}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(300deg)}}
+#pick{position:absolute;top:12px;right:12px;display:flex;gap:4px;z-index:1}#pick button{min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--c)}#pick button[aria-pressed=true]{background:#ffffffb3;font-weight:600}
+@media(prefers-reduced-motion:reduce){.fl{display:none}}
+</style>
+<div id="pick" role="group" aria-label="계절 미리보기" hidden><button data-v="spring">봄</button><button data-v="summer">여름</button><button data-v="autumn">가을</button><button data-v="winter">겨울</button></div>
+<div id="air" aria-hidden="true"></div>
+<h1>HYARY</h1>
+<nav id="doors" aria-label="세 공간"><a href="#people"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg>캐릭터</a><a href="#talk"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg>소통</a><a href="#storage"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg>내 공간</a></nav>
+<footer>🍒 제작자 햐리 ｜ HYARY(HR)<br>모든 캐릭터는 성인 이용자용이며 HL입니다.</footer>
+</div>
+
+<div id="people" hidden>
+<style>
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px;margin-top:clamp(28px,5vw,48px)}
+#grid a{text-align:center;text-decoration:none}#grid a:hover{color:var(--cherry)}
+#grid svg{display:block;width:100%;background:var(--sky);border-radius:12px;margin-bottom:10px}
+@media(max-width:600px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<a class="back" href="#gate">처음으로</a><h2>캐릭터</h2>
+<div id="grid">
+<a href="#eungyu"><svg viewBox="-60 90 330 330" aria-hidden="true"><path d="M28 210L105 160L182 210Z" fill="#fff5f3"/><rect x="34" y="210" width="142" height="196" fill="#ffc9cf"/><rect x="34" y="210" width="142" height="30" fill="#b0102f"/><g fill="#fff"><rect x="44" y="246" width="18" height="146"/><rect x="78" y="246" width="18" height="146"/><rect x="114" y="246" width="18" height="146"/><rect x="148" y="246" width="18" height="146"/></g><rect x="97" y="318" width="16" height="74" fill="#4a0f23"/><rect x="28" y="392" width="154" height="14" fill="#c94a5e"/></svg>신은규</a>
+<a href="#changmin"><svg viewBox="108 90 330 330" aria-hidden="true"><rect x="200" y="268" width="146" height="138" fill="#ffc0c8"/><rect x="194" y="258" width="158" height="13" rx="6" fill="#b0102f"/><path d="M243 226a30 26 0 0 1 60 0Z" fill="#ef8f9b"/><rect x="239" y="227" width="68" height="8" rx="4" fill="#ffffff"/><rect x="243" y="235" width="60" height="9" fill="#4a0f23"/><rect x="243" y="245" width="60" height="13" rx="6" fill="#ef8f9b"/><g><path d="M200 304h146v22H200z" fill="#fff"/><path d="M200 304h24v22h-24zM249 304h24v22h-24zM298 304h24v22h-24z" fill="#b0102f"/></g><rect x="210" y="334" width="78" height="50" fill="#ffffff"/><path d="M288 334L288 384L250 384Z" fill="#ffe3e0"/><rect x="298" y="334" width="38" height="72" fill="#b0102f"/><rect x="304" y="340" width="26" height="40" fill="#ffffff"/></svg>한창민</a>
+<a href="#juhong"><svg viewBox="270 90 330 330" aria-hidden="true"><rect x="368" y="250" width="134" height="156" fill="#4a0f23"/><path d="M352 254Q374 240 384 212H486Q496 240 518 254Z" fill="#2c0a15"/><rect x="390" y="262" width="90" height="28" fill="#ffffff"/><rect x="392" y="304" width="86" height="102" fill="#ffc0c8"/><path d="M388 300h94v38h-94z" fill="#b0102f"/><path d="M411 306v32M435 306v32M459 306v32" stroke="#fff" stroke-width="2"/><g fill="#b0102f"><ellipse cx="378" cy="312" rx="12" ry="17"/><ellipse cx="492" cy="312" rx="12" ry="17"/></g><path d="M435 338V406" stroke="#4a0f23" stroke-width="5"/></svg>금주홍</a>
+<a href="#jeongseok"><svg viewBox="447 90 330 330" aria-hidden="true"><rect x="530" y="226" width="164" height="180" fill="#b0102f"/><rect x="662" y="226" width="32" height="180" fill="#8a0c25"/><rect x="524" y="215" width="176" height="13" rx="6" fill="#4a0f23"/><rect x="542" y="274" width="112" height="132" fill="#4a0f23"/><rect x="552" y="318" width="92" height="66" rx="6" fill="#ffc0c8"/><rect x="558" y="326" width="80" height="26" rx="3" fill="#ffffff"/><path d="M638 326L638 352L606 352Z" fill="#ffe3e0"/><rect x="580" y="310" width="36" height="9" rx="4" fill="#b0102f"/><rect x="552" y="362" width="92" height="7" fill="#fff"/><circle cx="572" cy="388" r="13" fill="#2c0a15"/><circle cx="624" cy="388" r="13" fill="#2c0a15"/></svg>배정석</a>
+<a href="#beomgyo"><svg viewBox="615 90 330 330" aria-hidden="true"><rect x="718" y="150" width="124" height="256" fill="#4a0f23"/><rect x="814" y="150" width="28" height="256" fill="#2c0a15"/><rect x="712" y="140" width="136" height="13" rx="6" fill="#2c0a15"/><path d="M740 140V100M752 140V116M812 140V124M800 118q12 14 26 2" stroke="#2c0a15" stroke-width="4"/><g fill="#ffc0c8"><rect x="730" y="202" width="22" height="26"/><rect x="784" y="202" width="22" height="26"/><rect x="757" y="242" width="22" height="26"/><rect x="730" y="282" width="22" height="26"/></g><g fill="#7a2a40"><rect x="757" y="202" width="22" height="26"/><rect x="730" y="242" width="22" height="26"/><rect x="784" y="242" width="22" height="26"/><rect x="757" y="282" width="22" height="26"/><rect x="784" y="282" width="22" height="26"/></g><rect x="746" y="334" width="44" height="72" fill="#2c0a15"/><path d="M768 334v72" stroke="#7a2a40" stroke-width="3"/></svg>구범교</a>
+<a href="#heejae"><svg viewBox="762 90 330 330" aria-hidden="true"><rect x="866" y="238" width="122" height="168" fill="#ffc9cf"/><path d="M858 242L880 200H974L996 242Z" fill="#b0102f"/><path d="M862 280h130l-6 24H868z" fill="#b0102f"/><rect x="876" y="312" width="68" height="66" fill="#fff"/><rect x="890" y="350" width="40" height="18" fill="#ffc0c8"/><rect x="896" y="336" width="28" height="15" fill="#ffd9de"/><circle cx="910" cy="331" r="6" fill="#b0102f"/><rect x="872" y="368" width="76" height="10" fill="#b0102f"/><rect x="954" y="312" width="28" height="94" fill="#b0102f"/><rect x="959" y="320" width="18" height="46" fill="#ffffff"/></svg>김희재</a>
+<a href="#yeonwoo"><svg viewBox="907 90 330 330" aria-hidden="true"><rect x="1096" y="182" width="20" height="80" fill="#8a0c25"/><rect x="1092" y="176" width="28" height="10" rx="5" fill="#4a0f23"/><path d="M1014 270L1072 208L1130 270V406H1014Z" fill="#c94a5e"/><path d="M1004 276L1072 200L1140 276" fill="none" stroke="#4a0f23" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><rect x="1028" y="296" width="58" height="82" fill="#ffffff"/><path d="M1028 336h58" stroke="#8a0c25" stroke-width="5"/><g fill="#b0102f"><path d="M1036 314h16l-3 20h-10z"/><path d="M1060 308h10q12 14 2 26h-14q-10-12 2-26z"/></g><g fill="#fff"><path d="M1034 358h22q-2 16-11 16t-11-16z"/><rect x="1064" y="352" width="14" height="23" rx="3"/></g><rect x="1094" y="318" width="28" height="88" fill="#4a0f23"/></svg>도연우</a>
+<a href="#seolon"><svg viewBox="1047 90 330 330" aria-hidden="true"><path d="M1238 406V300" stroke="#4a0f23" stroke-width="9"/><path d="M1238 330l22-28M1238 344l-20-24" stroke="#4a0f23" stroke-width="5"/><path d="M1206 300q0-26 26-26q8-22 28-10q24-2 20 26q0 16-18 14h-40q-16 2-16-4z" fill="#fff"/><circle cx="1192" cy="376" r="32" fill="#fff"/><path d="M1192 408a32 32 0 0 0 32-32a50 50 0 0 1-32 32z" fill="#f3c6cb"/><circle cx="1192" cy="332" r="22" fill="#fff"/><path d="M1172 346q20 12 40 0l2 9q-10 5-14 5l3 22h-10l-2-20q-12 0-21-7z" fill="#b0102f"/><g fill="#2c0a15"><circle cx="1185" cy="329" r="2.6"/><circle cx="1199" cy="329" r="2.6"/></g><path d="M1192 334l15 4l-15 3z" fill="#b0102f"/></svg>백설온</a>
+</div>
+</div>
+
+<div id="one" hidden>
+<style>
+#card{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:20px}
+.pic svg{display:block;width:100%;background:var(--sky);border-radius:12px}
+.txt{display:flex;flex-direction:column;gap:14px}.txt h2{font-size:clamp(30px,4vw,38px)}
+.say{font-size:19px;line-height:1.5;font-weight:600;color:var(--cherry)}
+.yt{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#4a0f23;margin-top:8px}.yt iframe{display:block;width:100%;height:100%;border:0}
+.yt a{height:100%;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:#fff;text-decoration:none}.yt svg{width:52px}
+@media(max-width:600px){#card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<a class="back" href="#people">목록</a><article id="card"></article>
+</div>
+
+<div id="talk" hidden><a class="back" href="#gate">처음으로</a><h2>소통</h2><p style="margin-top:14px">준비하고 있습니다. 곧 이곳에서 이야기 나눠요.</p></div>
+
+<div id="store" hidden>
+<style>
+#store .top{padding-bottom:0}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
+.ctl label{font-weight:600}.ctl input{display:block;width:100%;height:48px;margin-top:4px;padding:0 14px;background:var(--bg);border:2px solid var(--line);border-radius:6px;font-weight:400}
+#store h3{font-size:26px;margin:0 0 6px}#store h3:not(:first-child){margin-top:40px}
+.f{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.th{width:64px;height:64px;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.f code{font-size:13px;overflow-wrap:anywhere;display:block}.bt{display:flex;gap:6px}
+.bt button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;border-radius:6px;font-weight:600}.bt button:hover{background:var(--cherry);color:var(--on)}
+@media(max-width:640px){.f{grid-template-columns:64px minmax(0,1fr)}.bt{grid-column:1/-1}.bt button{flex:1}}
+#say{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#4a0f23;color:#fff;padding:12px 20px;border-radius:6px;width:max-content;max-width:90vw}
+</style>
+<section class="band top"><div class="in"><a class="back" href="#gate">처음으로</a><h2>내 공간</h2><p>필요한 모양을 눌러 복사한 뒤 그대로 붙여 넣으면 됩니다. <span id="eg">아래 파일들은 예시입니다.</span></p>
+<div class="ctl"><label>파일 찾기<input id="q" type="search" autocomplete="off" placeholder="이름으로 찾기"></label></div></div></section>
+<section class="band"><div class="in" id="files"></div></section>
+<div id="say" role="status" hidden></div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// ── 캐릭터를 추가하거나 고칠 때는 여기만 바꾸면 됩니다 ──
+const P=[
+{id:'eungyu',n:'신은규',job:'검사',c:'#0c5a5e',say:'동의한 적 없어요.',d:'당신 아버지가 만나는 여자의 아들. 가장 미워해야 할 사람이 하필 유일한 도피처가 됩니다.',t:'혐관, 금단, 의붓남매',w:'잉크챗, 루모, 카미챗',s:'WITHOUT A NAME',y:'XIdz9hkBSh8'},
+{id:'changmin',n:'한창민',job:'해온리아 알바생',c:'#d4476a',say:'사과요? 그쪽한테 안 팔아도 뒤에 줄 선 거 안 보여요?',d:'우리 동네 해온리아 알바생은 싸가지가 없다. 그런 그와 휴대폰이 바뀌었습니다.',t:'일상, 알바생',w:'루모',s:'Bambi',y:'UyrNWJx8tvU'},
+{id:'juhong',n:'금주홍',job:'해월 수금 담당 임원',c:'#d9571f',say:'야, 거기 내 자리야. 아버지 딸이면 다야? …다네.',d:'입으로는 전부 부정하는데 증거는 다 남기는 남자. 이자카야 코코로의 지정석에서 시작합니다.',t:'집착, 양아치, 티키타카',w:'잉크챗, 루모, 젤로',s:'Nice Try',y:'XTC71ZgCV-A'},
+{id:'jeongseok',n:'배정석',job:'119안전센터 화재진압대원',c:'#b0102f',say:'성격은 더럽게 안 맞았고, 몸은 지독하게 잘 맞았다.',d:'대학 시절 사귀지만 않았던 사이. 같은 근무조에서 다시 만났습니다.',t:'재회, 소방관, 슬로우번',w:'잉크챗, 루모',s:'Off Duty',y:'f3sFBktNNgI'},
+{id:'beomgyo',n:'구범교',job:'경찰특공대',c:'#233b48',say:'우리 지금 불행해? 아니잖아. 근데 왜.',d:'10년을 만난 남자친구. 헤어질 생각도, 결혼할 생각도 없습니다.',t:'애증, 장기 연애, 경찰',w:'잉크챗, 멜팅',s:'Standstill',y:'qS4wyWL4RJ0'},
+{id:'heejae',n:'김희재',job:'파티시에',c:'#a8455c',say:'시나브로',d:'모르는 사이에 조금씩 스며드는 현대 일상 로맨스.',t:'일상, 로맨스',w:'루모'},
+{id:'yeonwoo',n:'도연우',job:'생활자기 도예가',c:'#a35237',say:'결혼 3년 차, 내 남편 사용 설명서',d:'흙을 만지는 손으로 매일의 그릇을 빚는 남편과 보내는 신혼 이후의 날들.',t:'일상, 부부'},
+{id:'seolon',n:'백설온',job:'눈사람',c:'#0c7a78',say:'첫눈에 만든 눈사람이 사람이 되었다.',d:'달빛을 받고 사람이 된 눈사람. 언젠가 끝날 겨울을 함께 보냅니다.',t:'인외, 슬로우번, 예정된 이별',w:'잉크챗'}];
+// ── 창고 예시 파일 ──
+const F=[['images','eungyu.png','#0c5a5e'],['images','juhong.png','#d9571f'],['images','beomgyo.png','#233b48'],['music','standstill.mp3','#233b48'],['music','bambi.mp3','#d4476a'],['music','nice-try.mp3','#d9571f']];
+
+const yt=p=>`href="https://youtu.be/${p.y}" target="_blank" rel="noopener"`;
+// 실제 홈페이지(github.io)에서는 유튜브 화면이 바로 뜨고, 미리보기에서는 자리만 보여 줍니다.
+const live=location.hostname.endsWith('github.io');
+const song=p=>`<div class="yt">${live?`<iframe src="https://www.youtube.com/embed/${p.y}" title="테마곡 ${p.s}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<a ${yt(p)}><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M19 14l16 10l-16 10z" fill="#b0102f"/></svg>유튜브 화면 자리</a>`}</div><p>테마곡 ${p.s}</p>`;
+const show=p=>{
+ $('card').innerHTML=`<div class="pic"></div><div class="txt"><h2>${p.n}</h2><p class="say">${p.say}</p><p>${p.d}</p><p>${p.job}${p.w?`<br>${p.w}`:''}</p>${p.y?song(p):''}</div>`;
+ // 그림이 생기면 이 줄을 그림 파일로 바꿉니다. 지금은 건물 그림을 씁니다.
+ $('card').firstChild.append(document.querySelector(`#grid a[href="#${p.id}"] svg`).cloneNode(true))};
+
+// 실제 홈페이지에서는 저장소의 images, music 폴더에 올린 파일을 자동으로 읽어 옵니다.
+const host=live?location.hostname:'hyary.github.io';
+const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let L=live?[]:F.map(f=>[f[0],f[1]]),note='아직 올린 파일이 없습니다.';
+const files=()=>{
+ const q=$('q').value.trim().toLowerCase().normalize('NFC');
+ $('files').innerHTML=[['images','그림'],['music','노래']].map(([k,t])=>{
+  const r=L.filter(f=>f[0]===k&&f[1].toLowerCase().normalize('NFC').includes(q));
+  return `<h3>${t}</h3>`+(r.map(f=>{const u=`https://${host}/${k}/${encodeURIComponent(f[1]).replace(/'/g,'%27')}`;return `<div class="f"><div class="th">${live&&k==='images'?`<img src="${u}" alt="" loading="lazy" style="width:64px;height:64px;object-fit:cover">`:t}</div><div><b>${esc(f[1])}</b><code>${u}</code></div><div class="bt" data-u="${u}" data-k="${k}"><button>주소</button><button>HTML</button><button>JSX</button></div></div>`}).join('')||`<p>${q?'찾는 이름의 파일이 없습니다.':note}</p>`)}).join('')};
+let got=false;
+const load=async()=>{
+ if(!live||got)return;got=true;$('eg').hidden=true;note='파일을 불러오는 중입니다.';files();
+ try{
+  const a=await Promise.all(['images','music'].map(async k=>{
+   const x=await fetch(`https://api.github.com/repos/${host.split('.')[0]}/${host}/contents/${k}`);
+   if(x.status===404)return [];if(!x.ok)throw 0;
+   return (await x.json()).filter(f=>f.type==='file'&&!f.name.startsWith('.')&&!/\.(md|txt)$/i.test(f.name)).map(f=>[k,f.name])}));
+  L=a.flat();note='아직 올린 파일이 없습니다.'}
+ catch{got=false;note='목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'}
+ files()};
+$('q').addEventListener('input',files);
+let tm;const say=m=>{$('say').textContent=m;$('say').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('say').hidden=true,2200)};
+$('files').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {u,k}=b.parentNode.dataset,m=b.textContent,img=k==='images';
+ const s=m==='주소'?u:m==='HTML'?(img?`<img src="${u}" alt="" style="max-width:100%">`:`<audio controls src="${u}"></audio>`):(img?`<img src="${u}" alt="" style={{ maxWidth: "100%" }} />`:`<audio controls src="${u}" />`);
+ try{await navigator.clipboard.writeText(s);say(m+' 복사했어요')}catch{say('복사가 막혔어요. 주소를 직접 드래그해 주세요')}});
+
+// ── 대문: 보는 날짜에 맞춰 계절 그림이 바뀝니다 ──
+const S={
+spring:'<g fill="#f48aa5"><circle cy="-24" r="19"/><circle cx="23" cy="-7" r="19"/><circle cx="14" cy="20" r="19"/><circle cx="-14" cy="20" r="19"/><circle cx="-23" cy="-7" r="19"/></g><circle r="10" fill="#fff"/><circle r="4" fill="#e9a11d"/>',
+summer:'<g transform="rotate(-14) translate(0 -20)"><path d="M-47 0A47 47 0 0 0 47 0Z" fill="#2f7d4f"/><path d="M-40 0A40 40 0 0 0 40 0Z" fill="#fff"/><path d="M-35 0A35 35 0 0 0 35 0Z" fill="#e0344a"/><g fill="#2c0a15"><circle cx="-17" cy="10" r="3"/><circle cy="21" r="3"/><circle cx="17" cy="10" r="3"/><circle cy="7" r="3"/></g></g>',
+autumn:'<path d="M0 20Q-46 10 -45 -20Q-24 -42 -4 -30L0 -10L4 -30Q24 -42 45 -20Q46 10 0 20Z" fill="#e9a11d"/><path d="M0 18Q2 34 11 44" fill="none" stroke="#a8660c" stroke-width="5" stroke-linecap="round"/><path d="M0 12L-24 -18M0 12L24 -18M0 12L-34 -6M0 12L34 -6" stroke="#c98310" stroke-width="2" stroke-linecap="round"/>',
+winter:'<circle cy="19" r="29" fill="#fff"/><circle cy="-22" r="21" fill="#fff"/><path d="M-19 -9q19 11 38 0l2 9q-21 11-42 0z" fill="#b0102f"/><circle cx="-7" cy="-25" r="2.6" fill="#2c0a15"/><circle cx="7" cy="-25" r="2.6" fill="#2c0a15"/><path d="M-2 -22Q-4 -18 -2 -14L20 -15Z" fill="#f07a2b" stroke="#f07a2b" stroke-width="2" stroke-linejoin="round"/>'};
+const season=v=>{$('gate').dataset.s=v;document.querySelectorAll('#doors svg').forEach(e=>e.innerHTML=S[v]);document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+season(['winter','spring','summer','autumn'][Math.floor((new Date().getMonth()+1)%12/3)]);
+$('air').innerHTML=Array.from({length:14},(_,i)=>{const z=7+i%4*3;return `<i class="fl" style="left:${(i*37+5)%100}%;width:${z}px;height:${z}px;animation-duration:${16+i%5*3}s;animation-delay:-${i*2.3}s"></i>`}).join('');
+$('pick').hidden=live;$('pick').addEventListener('click',e=>e.target.dataset.v&&season(e.target.dataset.v));
+const go=()=>{
+ const h=location.hash.slice(1),p=P.find(x=>x.id===h);
+ if(p)show(p);
+ const v=p?'one':({people:'people',talk:'talk',storage:'store'})[h]||'gate';
+ for(const i of ['gate','people','one','talk','store'])$(i).hidden=i!==v;
+ if(v==='store')load();
+ scrollTo(0,0)};
+files();addEventListener('hashchange',go);go();
+}
+</script></body></html>
